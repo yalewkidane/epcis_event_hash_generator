@@ -23,6 +23,34 @@ To use the EPCIS Event Hash Generator, follow these steps:
 5. Run the command `npm install` to install the required dependencies.
 6. Run the command `npm start` to srart hash generator
 
+## Running as a service
+`service.sh` runs the generator either as a local Node process or as the Docker container
+from `docker-compose.yml`; the first word `docker` selects the container (or set
+`SERVICE_MODE=docker`). Both read `SERVER_PORT` and `DEFAULT_HASH_ALGORITHM` from `.env`.
+
+```sh
+./service.sh start            # local, background: node index.js from src/, log in logs/service.log
+./service.sh status           # pid, health, default algorithm
+./service.sh restart          # after a change to .env
+./service.sh stop
+./service.sh logs
+
+./service.sh docker start     # docker compose up -d with the published yaledoc image
+./service.sh docker status
+./service.sh docker restart   # recreate the container after a .env change
+./service.sh docker build     # build the image from src/ (docker-compose-build.yml) and run it
+./service.sh docker stop      # stop the container (kept; start brings it back)
+./service.sh docker down      # remove the container
+./service.sh docker logs
+
+./service.sh check [algorithm]   # hash one sample ObjectEvent through the running service; sha256 is verified
+```
+
+Both modes bind the same port, so the script refuses to start one while the other runs.
+`docker build` runs the image built from your working copy; a later `docker restart` or
+`docker start` goes back to the published image from `docker-compose.yml`. Publishing a new
+version is still `./dockerBuildPush.sh` (update `VERSION` first).
+
 ## Usage
 To generate a hash value for an EPCIS event, follow these steps:
 1. Prepare your EPCIS event in the json format. As shown bellow

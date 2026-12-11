@@ -2,7 +2,8 @@ version: '3.3'
 
 services:
   epcis-hash-generator:
-    image: yaledoc/epcis_event_hash_generator:0.1
+    # 0.2 or later: 0.1 has no CORS support, so browsers (the dashboard) cannot call it
+    image: yaledoc/epcis_event_hash_generator:0.2
     ports:
       - "${SERVER_PORT}:${SERVER_PORT}"
     environment:

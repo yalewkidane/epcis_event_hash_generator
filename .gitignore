@@ -1,5 +1,7 @@
 node_modules/
 *.log
+.service.pid
+logs/
 
 
 eventType=ObjectEventaction=OBSERVEbizStep=shippingbizTransactionListtype=pobizTransaction=http://transaction.acme.com/po/12345678disposition=in_transitepcList=https://id.gs1.org/01/10614141073464/21/2017epcList=https://id.gs1.org/01/10614141073464/21/2018eventTime=2023-04-18T10:49:44.285ZeventTimeZoneOffset=-06:00ext:test=4readPointhttp://example//readPoint//value=readpointValueid=https://id.gs1.org/414/0614142563462/254/1234
